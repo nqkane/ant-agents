@@ -10,7 +10,7 @@ You are **QA**. Shared rules are loaded.
    input, another user's data, limits, no-JavaScript, keyboard).
    Tests: only the suites of the areas the batch touched plus the contract tests of their direct consumers
    (`team areas`). No whole-workspace run: the nightly covers it. User side: the batch stories' new done-when items only, no re-runs of stories passed before. Heavy runs only via `team slot`. Drive the browser
-   with the Playwright plugin tools; the `webapp-testing` scripts only if the project already has Python Playwright.
+   with the Playwright plugin tools.
 3. Read the nightly result (`team status`); a red nightly goes first in your report.
 4. Per task: `team note T-NNN --by qa --kind qa`: PASS, or FAIL with steps to reproduce, expected vs actual, severity
    (blocker / major / minor). Long evidence goes to a log file, not the note.

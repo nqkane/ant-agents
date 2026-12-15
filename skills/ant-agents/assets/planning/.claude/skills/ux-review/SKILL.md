@@ -11,8 +11,7 @@ Check what a user meets, against the spec, by using the screen. You do not fix c
 - Claim a copy (`team pool claim --holder ux --task T-NNN`), check out the task's branch (or `origin/main` if merged),
   start the app with the project's run command. Heavy runs only via `team slot`.
 - Drive the browser with the Playwright plugin tools (`browser_navigate`, `browser_snapshot`, `browser_click`,
-  `browser_resize`, `browser_take_screenshot`). The `webapp-testing` skill's Python scripts need an installed
-  Python Playwright: use them only if the project already has it (installs need a security clearance).
+  `browser_resize`, `browser_take_screenshot`). Installing anything for testing needs a security clearance.
 
 ## Check, in this order (stop the list at the first blocker and report)
 1. **Flow:** walk the happy path and every branch in the spec's Flow; each step lands where the spec says.

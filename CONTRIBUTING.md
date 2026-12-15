@@ -28,7 +28,7 @@ You need Node 20 or newer (22 works), git 2.28 or newer and bash (Windows: Git B
 ```bash
 git clone https://github.com/nqkane/ant-agents.git
 cd ant-agents/skills/ant-agents/assets/planning
-node --test                      # 577+ tests, about 1 to 3 minutes; must end with "fail 0"
+node --test                      # 578+ tests, about 1 to 3 minutes; must end with "fail 0"
 ```
 
 Use bare `node --test`. `node --test tools/test/` fails on Node 22.
@@ -50,7 +50,7 @@ To use your working copy as the installed skill: `ln -s "$PWD/skills/ant-agents"
 | `skills/ant-agents/scripts/new-project.mjs` | copies the template into `<project>/planning` and runs its init |
 | `skills/ant-agents/references/` | agent-readable cheat sheets: `customizing.md`, `roles-and-flow.md` |
 | `skills/ant-agents/assets/planning/rules/` | `shared.md` (all shared rules), `project.md` (stub), `cards/` (situational rules) |
-| `skills/ant-agents/assets/planning/.claude/` | `agents/` (one file per role), `commands/` (`/team-*`), `skills/` (ux-spec, ux-review, and two Apache-2.0 skills) |
+| `skills/ant-agents/assets/planning/.claude/` | `agents/` (one file per role), `commands/` (`/team-*`), `skills/` (ux-spec, ux-review). The opt-in Apache-2.0 `theme-factory` skill lives in `templates/optional/` |
 | `skills/ant-agents/assets/planning/config/` | `team.json`, `tiers.json`, `areas.json`, `cards.json`, `workers.json` (templates; init rewrites them) |
 | `skills/ant-agents/assets/planning/templates/` | stubs for tracking, state and research; the product skeleton; the area scaffold |
 | `skills/ant-agents/assets/planning/tools/team.mjs` | the CLI every agent calls |

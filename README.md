@@ -112,7 +112,7 @@ You can run that yourself too. It creates:
 ```
 
 and proves the setup before it finishes: copies the template, builds the product skeleton, runs the **gate** on it, installs
-the git hooks and the fencing hook, runs the tool's 577 tests and `team doctor`, makes the first commit.
+the git hooks and the fencing hook, runs the tool's 578 tests and `team doctor`, makes the first commit.
 
 ### 3. Open the team and start
 
@@ -487,10 +487,10 @@ ant-agents/
     references/                 agent-readable cheat sheets (customizing, roles and flow)
     assets/planning/            the template planning repo (what every new project starts from)
       CLAUDE.md  rules/         shared rules, project rules, rule cards
-      .claude/                  agents (roles), commands (/team-*), skills (ux-spec, ux-review, theme-factory, webapp-testing)
+      .claude/                  agents (roles), commands (/team-*), skills (ux-spec, ux-review); templates/optional/theme-factory is added for UI projects
       config/                   team.json · tiers.json · areas.json · cards.json · workers.json
       templates/                stubs for tracking/state/research · product skeleton (ADR-0001) · area scaffold
-      tools/                    team.mjs (the CLI) · init.mjs · lib/ (incl. stacks.mjs) · hooks/ · test/ (577 tests)
+      tools/                    team.mjs (the CLI) · init.mjs · lib/ (incl. stacks.mjs) · hooks/ · test/ (578 tests)
 ```
 
 Requirements: Node 20+ (tests were run on 22), git 2.28+, bash. No npm packages.
@@ -504,14 +504,14 @@ tests use neutral fixture names (`acme`, `geokit`) and stay hermetic.
 
 ## Licence
 
-[MIT](LICENSE), Copyright (c) 2026 nqkane. The bundled `theme-factory` and `webapp-testing` skills come from
-[`anthropics/skills`](https://github.com/anthropics/skills) under Apache-2.0 and keep their own licence files; see
+[MIT](LICENSE), Copyright (c) 2026 nqkane. The optional `theme-factory` skill (added only to projects with an `app` area or `--ui`) comes from
+[`anthropics/skills`](https://github.com/anthropics/skills) under Apache-2.0 and keeps its own licence file; see
 [`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES).
 
 ## Contributing
 
 Fixes, stack presets, roles, rule cards, tests and clearer docs are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first:
-it has the ground rules, how to set up and run the 577 tests, where things live, and the pull-request checklist.
+it has the ground rules, how to set up and run the 578 tests, where things live, and the pull-request checklist.
 
 ## Contributors
 

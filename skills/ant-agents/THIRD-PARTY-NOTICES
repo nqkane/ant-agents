@@ -2,12 +2,10 @@ Third-party components
 
 These are not covered by ant-agents' MIT License; their own terms apply.
 
-- theme-factory and webapp-testing skills, in
-  skills/ant-agents/assets/planning/.claude/skills/theme-factory and
-  skills/ant-agents/assets/planning/.claude/skills/webapp-testing. From
-  https://github.com/anthropics/skills. Apache License 2.0. Each folder keeps its
-  LICENSE.txt. They are copied into every project the skill creates, with the
-  licence file beside them.
+- theme-factory skill, in skills/ant-agents/assets/planning/templates/optional/theme-factory
+  (lightly edited: the showcase PDF was removed). From https://github.com/anthropics/skills.
+  Apache License 2.0; its LICENSE.txt stays beside it. It is copied into a generated project
+  only when that project has an app area or is created with --ui.
 
 Nothing else is bundled: the tooling uses only Node.js built-in modules and has no
 npm dependencies.

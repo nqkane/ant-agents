@@ -1,4 +1,6 @@
-# ant-agents
+<p align="center"><img src="logo/ant-agents.svg" alt="ant-agents logo" width="140"></p>
+
+<h1 align="center">ant-agents</h1>
 
 **A Claude Code skill that forms a small software team out of AI agents, and a tool that keeps them honest.**
 

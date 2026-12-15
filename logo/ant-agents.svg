@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ant-agents logo: an ant with a terminal prompt on its back">
+  <title>ant-agents</title>
+  <rect width="256" height="256" rx="48" fill="#111827"/>
+  <g fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- antennae -->
+    <path d="M62 106 C52 84 40 74 26 70"/>
+    <path d="M72 104 C70 80 62 64 50 52"/>
+    <!-- legs: three pairs -->
+    <path d="M100 124 L82 88 L66 80"/>
+    <path d="M100 134 L80 180 L64 190"/>
+    <path d="M108 122 L108 76 L122 62"/>
+    <path d="M110 138 L104 186 L120 198"/>
+    <path d="M122 122 L142 80 L162 70"/>
+    <path d="M126 140 L142 186 L164 196"/>
+  </g>
+  <g fill="#f59e0b">
+    <ellipse cx="62" cy="120" rx="21" ry="18"/>
+    <ellipse cx="106" cy="130" rx="20" ry="16"/>
+    <ellipse cx="172" cy="132" rx="50" ry="40"/>
+  </g>
+  <!-- terminal prompt on the abdomen -->
+  <g fill="none" stroke="#111827" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 116 L168 132 L150 148"/>
+    <path d="M178 150 H198"/>
+  </g>
+  <circle cx="55" cy="114" r="4" fill="#111827"/>
+</svg>

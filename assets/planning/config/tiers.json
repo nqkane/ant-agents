@@ -1,0 +1,88 @@
+{
+  "_doc": "Path pattern -> tier (data, not prose). A file takes the HIGHEST tier of all rules it matches; a file matching no rule is unknownTier (2). Any reviewer may raise a task's tier; nobody may lower it. Flags: userFacing (QA drives it as a user), critical (reviewer must run a mutation), area (single-owner lock name). Init adds stack lines (lockfiles, manifests) from the chosen stack; add your own money/auth/schema paths here.",
+  "unknownTier": 2,
+  "rules": [
+    {
+      "pattern": "docs/**",
+      "tier": 0
+    },
+    {
+      "pattern": "**/*.md",
+      "tier": 0
+    },
+    {
+      "pattern": "**/tests/**",
+      "tier": 0
+    },
+    {
+      "pattern": "tests/**",
+      "tier": 0
+    },
+    {
+      "pattern": ".gitignore",
+      "tier": 0
+    },
+    {
+      "pattern": "README.md",
+      "tier": 0
+    },
+    {
+      "pattern": "apps/**",
+      "tier": 1,
+      "userFacing": true
+    },
+    {
+      "pattern": "services/**",
+      "tier": 1
+    },
+    {
+      "pattern": "libs/**",
+      "tier": 1
+    },
+    {
+      "pattern": "contracts/**",
+      "tier": 2,
+      "critical": true,
+      "area": "contracts"
+    },
+    {
+      "pattern": "**/tests/*contract*",
+      "tier": 2
+    },
+    {
+      "pattern": "infra/**",
+      "tier": 2,
+      "area": "infra"
+    },
+    {
+      "pattern": "ci/**",
+      "tier": 2,
+      "area": "ci"
+    },
+    {
+      "pattern": ".github/**",
+      "tier": 2,
+      "area": "ci"
+    },
+    {
+      "pattern": "scripts/check.sh",
+      "tier": 2,
+      "area": "gate"
+    },
+    {
+      "pattern": ".githooks/**",
+      "tier": 2,
+      "area": "gate"
+    },
+    {
+      "pattern": "**/{migrations,schema,auth,billing,payments}/**",
+      "tier": 2,
+      "critical": true
+    },
+    {
+      "pattern": "{LICENSE,NOTICE,CONTRIBUTING.md}",
+      "tier": 2,
+      "area": "licensing"
+    }
+  ]
+}

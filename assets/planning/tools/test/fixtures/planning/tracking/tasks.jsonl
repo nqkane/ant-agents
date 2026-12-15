@@ -1,0 +1,2 @@
+{"id":"T-001","title":"Fixture: finished task","story":"","kind":"feature","tier":1,"path":"light","owner":"dev1","reviewer":"dev2","criteria":"fixture","status":"done","created":"2026-01-01 09:00","updated":"2026-01-02 09:00","deps":""}
+{"id":"T-002","title":"Fixture: waiting task","story":"","kind":"feature","tier":1,"path":"light","owner":"","reviewer":"","criteria":"fixture","status":"to-do","created":"2026-01-01 09:00","updated":"2026-01-01 09:00","deps":""}

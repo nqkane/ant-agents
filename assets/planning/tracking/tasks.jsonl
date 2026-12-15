@@ -1,0 +1,1 @@
+{"id":"T-001","title":"Toy task end to end through every status (onboarding)","story":"","kind":"improvement","tier":0,"path":"light","owner":"","reviewer":"","criteria":"a docs change passes handoff, review, land, QA, acceptance; every status recorded","status":"to-do","created":"{{NOW}}","updated":"{{NOW}}"}

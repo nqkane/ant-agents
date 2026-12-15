@@ -1,0 +1,114 @@
+{
+  "_doc": "Path pattern -> tier. A file takes the HIGHEST tier of all rules it matches; a file matching no rule is unknownTier. Any reviewer may raise a task's tier; nobody may lower it. Acme: the kernel, sketch solver, rebuild (doc), file format (io), MCP, dependencies, licensing and the gate are tier 2. Edit = tier 2 change to the landing gate (tech lead approves).",
+  "unknownTier": 2,
+  "rules": [
+    {
+      "pattern": "docs/**",
+      "tier": 0
+    },
+    {
+      "pattern": "**/*.md",
+      "tier": 0
+    },
+    {
+      "pattern": "**/tests/**",
+      "tier": 0
+    },
+    {
+      "pattern": "tests/**",
+      "tier": 0
+    },
+    {
+      "pattern": "crates/acme-commands/**",
+      "tier": 1
+    },
+    {
+      "pattern": "crates/acme-render/**",
+      "tier": 1,
+      "userFacing": true
+    },
+    {
+      "pattern": "apps/**",
+      "tier": 1,
+      "userFacing": true
+    },
+    {
+      "pattern": "crates/acme-kernel/**",
+      "tier": 2,
+      "critical": true
+    },
+    {
+      "pattern": "crates/acme-sketch/**",
+      "tier": 2,
+      "critical": true
+    },
+    {
+      "pattern": "crates/acme-doc/**",
+      "tier": 2,
+      "critical": true
+    },
+    {
+      "pattern": "crates/acme-io/**",
+      "tier": 2,
+      "critical": true,
+      "area": "file-format"
+    },
+    {
+      "pattern": "crates/acme-mcp/**",
+      "tier": 2,
+      "critical": true,
+      "area": "mcp"
+    },
+    {
+      "pattern": "tools/arch-check/**",
+      "tier": 2,
+      "area": "gate"
+    },
+    {
+      "pattern": "ci/**",
+      "tier": 2,
+      "area": "ci"
+    },
+    {
+      "pattern": ".github/**",
+      "tier": 2,
+      "area": "ci"
+    },
+    {
+      "pattern": "scripts/check.sh",
+      "tier": 2,
+      "area": "gate"
+    },
+    {
+      "pattern": ".githooks/**",
+      "tier": 2,
+      "area": "gate"
+    },
+    {
+      "pattern": "**/{Cargo.toml,Cargo.lock,deny.toml,rust-toolchain.toml}",
+      "tier": 2,
+      "area": "deps"
+    },
+    {
+      "pattern": "{LICENSE,NOTICE,CONTRIBUTING.md}",
+      "tier": 2,
+      "area": "licensing"
+    },
+    {
+      "pattern": ".gitignore",
+      "tier": 0
+    },
+    {
+      "pattern": "README.md",
+      "tier": 0
+    },
+    {
+      "pattern": "**/build.rs",
+      "tier": 2
+    },
+    {
+      "pattern": "**/tests/*contract*",
+      "tier": 2
+    }
+  ]
+}

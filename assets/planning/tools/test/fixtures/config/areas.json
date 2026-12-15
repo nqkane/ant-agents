@@ -1,0 +1,165 @@
+{
+  "_doc": "Product areas. Deployables (kind app|service|lib) first, then the shared areas contracts, integration, platform. A file belongs to the first area whose paths match; unmatched = refused at hand-off. provides/consumes = contract names (contracts/<name>/v<N>/); the tech lead sets them with each design. Add a deployable with `team area add <name> --kind service`. Fields: dir (default apps|services|libs/<name>), paths (default <dir>/**), checkDir (default dir; '' = full gate), model (optional, tier 0/1 tasks), maxParallel (agents at once, default 2).",
+  "areas": [
+    {
+      "name": "geo-bridge",
+      "kind": "service",
+      "dir": "services/geo-bridge",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "name": "deps",
+      "kind": "platform",
+      "paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "deny.toml",
+        "rust-toolchain.toml",
+        "{crates,apps,tools}/*/Cargo.toml",
+        "ci/deny-fixture/**",
+        "tests/*/Cargo.toml"
+      ],
+      "checkDir": "",
+      "maxParallel": 1,
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "name": "kernel",
+      "kind": "lib",
+      "dir": "crates/acme-kernel",
+      "provides": [
+        "kernel-api"
+      ],
+      "consumes": []
+    },
+    {
+      "name": "sketch",
+      "kind": "lib",
+      "dir": "crates/acme-sketch",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "name": "doc",
+      "kind": "lib",
+      "dir": "crates/acme-doc",
+      "provides": [
+        "name-text",
+        "query-text"
+      ],
+      "consumes": [
+        "kernel-api"
+      ]
+    },
+    {
+      "name": "io",
+      "kind": "lib",
+      "dir": "crates/acme-io",
+      "provides": [
+        "brsm-file"
+      ],
+      "consumes": [
+        "kernel-api",
+        "name-text",
+        "query-text"
+      ]
+    },
+    {
+      "name": "commands",
+      "kind": "lib",
+      "dir": "crates/acme-commands",
+      "provides": [
+        "command-json",
+        "command-file",
+        "result-json",
+        "query-json"
+      ],
+      "consumes": [
+        "brsm-file",
+        "kernel-api",
+        "name-text",
+        "query-text"
+      ],
+      "maxHandoffQueue": 3
+    },
+    {
+      "name": "render",
+      "kind": "lib",
+      "dir": "crates/acme-render",
+      "provides": [],
+      "consumes": [
+        "kernel-api"
+      ]
+    },
+    {
+      "name": "mcp",
+      "kind": "lib",
+      "dir": "crates/acme-mcp",
+      "provides": [],
+      "consumes": [
+        "command-file",
+        "result-json",
+        "query-json"
+      ]
+    },
+    {
+      "name": "app",
+      "kind": "app",
+      "dir": "apps/acme-app",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "name": "cli",
+      "kind": "app",
+      "dir": "apps/acme-cli",
+      "provides": [],
+      "consumes": [
+        "command-file",
+        "result-json",
+        "query-json"
+      ]
+    },
+    {
+      "name": "contracts",
+      "kind": "contracts",
+      "paths": [
+        "contracts/**",
+        "tests/contract/**"
+      ],
+      "checkDir": "",
+      "maxParallel": 1
+    },
+    {
+      "name": "integration",
+      "kind": "integration",
+      "paths": [
+        "tests/e2e/**"
+      ],
+      "checkDir": "tests/e2e",
+      "consumes": [
+        "command-file",
+        "result-json",
+        "query-json"
+      ]
+    },
+    {
+      "name": "platform",
+      "kind": "platform",
+      "paths": [
+        "tools/**",
+        "ci/**",
+        "scripts/**",
+        ".githooks/**",
+        ".github/**",
+        "docs/**",
+        "{crates,apps,tests}/*",
+        "*"
+      ],
+      "checkDir": "",
+      "maxParallel": 1
+    }
+  ]
+}

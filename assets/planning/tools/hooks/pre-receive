@@ -1,0 +1,12 @@
+#!/bin/sh
+# Installed into product.git/hooks by tools/init.mjs, which fills in the planning folder's path.
+# Only the landing command may move main, and only while holding the CURRENT landing lease (fencing token).
+TEAM="${TEAM_ROOT:-__PLANNING_ROOT__}/tools/team.mjs"
+while read old new ref; do
+  [ "$ref" = "refs/heads/main" ] || continue
+  if [ "$old" = "0000000000000000000000000000000000000000" ] && [ "${TEAM_BOOTSTRAP:-}" = "1" ]; then continue; fi
+  if [ -z "${TEAM_FENCE:-}" ] || ! node "$TEAM" lock verify landing --token "$TEAM_FENCE"; then
+    echo "pre-receive: main moves only via 'node tools/team.mjs land' (no valid landing lease)" >&2; exit 1
+  fi
+done
+exit 0

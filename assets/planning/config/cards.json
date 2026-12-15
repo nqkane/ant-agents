@@ -1,0 +1,73 @@
+{
+  "_doc": "Rule cards: the warm memory layer (rules §2, tools/lib/cards.mjs). A card is read only by tasks it applies to (team task show names it) and by the roles listed. A card applies when ANY condition holds: areas (task area), minTier (task tier), title (regex on task title + story), roles (read on every run). Keep each card ≤ maxLines; at the roll-up, move hot lines nobody needed to a card, and card lines nobody needed to archive/.",
+  "maxLines": 60,
+  "cards": [
+    {
+      "file": "rules/cards/high-risk.md",
+      "why": "tier 2: build and review checklist",
+      "when": {
+        "minTier": 2
+      }
+    },
+    {
+      "file": "rules/cards/licensing.md",
+      "why": "licences, dependencies, CLA",
+      "when": {
+        "title": "dependenc|licen|deny|CLA|publish|NOTICE",
+        "roles": [
+          "security-gate"
+        ]
+      }
+    },
+    {
+      "file": "rules/cards/release.md",
+      "why": "versions, releases, publishing",
+      "when": {
+        "title": "release|publish|version|tag\\b",
+        "roles": [
+          "qa"
+        ]
+      }
+    },
+    {
+      "file": "rules/cards/map.md",
+      "why": "where every planning file lives and who writes it",
+      "when": {
+        "roles": [
+          "coordinator"
+        ]
+      }
+    },
+    {
+      "file": "rules/cards/scaling.md",
+      "why": "scale triggers before adding agents or machines",
+      "when": {
+        "roles": [
+          "coordinator"
+        ]
+      }
+    },
+    {
+      "file": "rules/cards/contracts.md",
+      "why": "contract and vector designs: rows, count pins, provider lines",
+      "when": {
+        "areas": [
+          "contracts"
+        ],
+        "title": "contract|vector",
+        "roles": [
+          "tech-lead"
+        ]
+      }
+    },
+    {
+      "file": "rules/cards/coordinator-ops.md",
+      "why": "pool copies, agent runs, sweep rows",
+      "when": {
+        "roles": [
+          "coordinator"
+        ]
+      }
+    }
+  ]
+}

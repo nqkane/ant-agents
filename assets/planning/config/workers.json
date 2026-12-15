@@ -1,0 +1,15 @@
+{
+  "_doc": "Worker registry. With one machine this stays a table read by one function; do NOT build a scheduler until a scale trigger in rules/shared.md section 9 fires.",
+  "workers": [
+    {
+      "id": "worker-1",
+      "host": "local",
+      "os": "linux",
+      "capacity": {
+        "agents": 2,
+        "heavySlots": 1
+      },
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Installed into product.git/hooks with pre-receive. After main moves (only `team land` can move it), push main to
+# the off-machine mirror named in config/team.json -> mirror (owner decision OD-003). A failed mirror push never
+# blocks a landing: it is logged, and `team doctor` shows the last result.
+TEAM_ROOT="${TEAM_ROOT:-__PLANNING_ROOT__}"
+while read old new ref; do
+  [ "$ref" = "refs/heads/main" ] || continue
+  url=$(node -e "const c=require('$TEAM_ROOT/config/team.json');process.stdout.write((c.mirror&&c.mirror.remote)||'')")
+  [ -n "$url" ] || exit 0
+  log="$TEAM_ROOT/state/logs/mirror.log"; mkdir -p "$(dirname "$log")"
+  if out=$(git push -q "$url" "$new:refs/heads/main" 2>&1); then
+    echo "$(date -u +%FT%TZ) ok ${new%"${new#???????}"}" >> "$log"
+  else
+    echo "$(date -u +%FT%TZ) FAILED ${new%"${new#???????}"}: $out" >> "$log"; echo "post-receive: mirror push failed (logged)" >&2
+  fi
+done
+exit 0

@@ -1,0 +1,7 @@
+/pool/
+/remote/
+/state/store/
+/.claude/settings.local.json
+/state/logs/
+/dashboard.html
+node_modules/

@@ -1,0 +1,53 @@
+{
+  "agent": "coordinator",
+  "permissions": {
+    "allow": [
+      "Bash(node tools/team.mjs:*)",
+      "Bash(node --test tools/test/:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git fetch:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push -u origin HEAD:refs/heads/T-*)",
+      "Bash(bash scripts/check.sh:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git remote add:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(npm publish:*)",
+      "Read(./state/store/**)",
+      "Edit(./state/store/**)",
+      "Edit(./tracking/tasks.jsonl)",
+      "Write(./tracking/tasks.jsonl)",
+      "Edit(./dashboard.html)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/hooks/guard-bash.mjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/hooks/guard-path.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

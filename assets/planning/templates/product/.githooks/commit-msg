@@ -1,0 +1,7 @@
+#!/bin/sh
+# Commit titles name the author: [<role>] T-123: <what>  |  [<role>] chore: <what>  |  Land T-123: ... | Merge ...
+title=$(head -n1 "$1")
+echo "$title" | grep -Eq '^\[(dev[0-9]+|qa|ux|tech-lead|security|po|coordinator)\] (T-[0-9]{3,}|chore): .+' && exit 0
+echo "$title" | grep -Eq '^(Land T-[0-9]{3,}: |Merge )' && exit 0
+echo "commit-msg: title must be '[<role>] T-123: <what>' (roles: devN qa ux tech-lead security po coordinator)" >&2
+exit 1

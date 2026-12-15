@@ -1,0 +1,110 @@
+{
+  "project": "",
+  "developers": 3,
+  "heavySlots": 2,
+  "slotWaitTimeoutMin": 60,
+  "lockOrder": [
+    "claim",
+    "area",
+    "landing",
+    "slot",
+    "testdb"
+  ],
+  "lockTtlMin": {
+    "landing": 45,
+    "area": 480,
+    "claim": 720,
+    "testdb": 60
+  },
+  "heartbeatHours": 4,
+  "taskSizeHours": 4,
+  "improvementCapPct": 20,
+  "tier01EscapeLimitPerWeek": 2,
+  "flakeRetriesPerDay": 2,
+  "knownFlakeSignatures": [
+    "could not start process",
+    "EADDRINUSE",
+    "ECONNRESET",
+    "ETIMEDOUT"
+  ],
+  "envFailureSignatures": [
+    "No space left on device",
+    "Cannot allocate memory",
+    "signal: 9"
+  ],
+  "reportLines": {
+    "final": 5,
+    "review": 10,
+    "handoff": 12
+  },
+  "models": {
+    "coordinator": "opus",
+    "product-owner": "opus",
+    "tech-lead": "opus",
+    "security-gate": "opus",
+    "ux": "opus",
+    "qa": "opus",
+    "developer": {
+      "0": "sonnet",
+      "1": "opus",
+      "2": "opus"
+    }
+  },
+  "remote": "../product/product.git",
+  "mainBranch": "main",
+  "pool": {
+    "dir": "../product/pool",
+    "copies": [
+      "wc-1",
+      "wc-2",
+      "wc-3",
+      "wc-4",
+      "wc-5",
+      "wc-6"
+    ],
+    "dbSlotBase": 1
+  },
+  "commands": {
+    "install": "",
+    "handoff": "bash scripts/check.sh --area {dir}",
+    "gate": "bash scripts/check.sh --area {dir}",
+    "nightly": "bash scripts/check.sh --full"
+  },
+  "budgets": {
+    "tasksLive": 120,
+    "stateLines": 80,
+    "noteLines": 250,
+    "sessionLogEntries": 10,
+    "decisionsEntries": 40,
+    "lessons": 40,
+    "archiveDoneAfterDays": 3,
+    "bigFileMB": 50,
+    "startContextKB": {
+      "default": 20,
+      "coordinator": 30
+    },
+    "briefLines": 60,
+    "rawLogLines": 150,
+    "retroInboxLines": 40,
+    "integrationDebtLines": 40,
+    "epicLines": 200,
+    "archiveFilesAfterDays": 14,
+    "rollupEveryDays": 7,
+    "idleRunMinutes": 30,
+    "diskWarnPct": 80,
+    "diskStopPct": 90,
+    "targetMaxGB": 40
+  },
+  "commitIdentity": {
+    "name": "",
+    "email": "",
+    "_doc": "Optional. When set, product commits carry this identity (the [devK] title prefix still names the agent). Empty = the agent coordinator identity."
+  },
+  "scratchRoot": "/tmp/claude-*/s/*/scratchpad",
+  "mirror": {
+    "remote": "",
+    "branch": "main",
+    "_doc": "Optional. A hosted remote that product.git pushes main to after each landing (off-machine backup only; nothing lands there). Empty = none."
+  },
+  "stack": "generic"
+}

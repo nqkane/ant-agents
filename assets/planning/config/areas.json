@@ -1,0 +1,44 @@
+{
+  "_doc": "Product areas. Deployables (kind app|service|lib) first, then the shared areas contracts, integration, platform. A file belongs to the first area whose paths match; unmatched = refused at hand-off. provides/consumes = contract names (contracts/<name>/v<N>/); the tech lead sets them with each design. Add a deployable with `team area add <name> --kind service`. Fields: dir (default apps|services|libs/<name>), paths (default <dir>/**), checkDir (default dir; '' = full gate), model (optional, tier 0/1 tasks), maxParallel (agents at once, default 2).",
+  "areas": [
+    {
+      "name": "contracts",
+      "kind": "contracts",
+      "paths": [
+        "contracts/**",
+        "tests/contract/**"
+      ],
+      "checkDir": "",
+      "maxParallel": 1
+    },
+    {
+      "name": "integration",
+      "kind": "integration",
+      "paths": [
+        "tests/e2e/**"
+      ],
+      "checkDir": "tests/e2e",
+      "consumes": [
+        "command-file",
+        "result-json",
+        "query-json"
+      ]
+    },
+    {
+      "name": "platform",
+      "kind": "platform",
+      "paths": [
+        "tools/**",
+        "ci/**",
+        "scripts/**",
+        ".githooks/**",
+        ".github/**",
+        "docs/**",
+        "{crates,apps,tests}/*",
+        "*"
+      ],
+      "checkDir": "",
+      "maxParallel": 1
+    }
+  ]
+}

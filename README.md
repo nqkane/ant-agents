@@ -2,6 +2,15 @@
 
 <h1 align="center">ant-agents</h1>
 
+<p align="center"><b>A small colony of AI agents that builds software together, while you stay in charge.</b><br>
+<i>One owner · one coordinator · many developers · one door to <code>main</code></i></p>
+
+> **In plain words:** you describe the product. A coordinator agent hires the rest of the team for you: developers that
+> build in parallel, other developers that review, QA that tests like a user, a product owner, a tech lead. Rules are enforced by a
+> tool, so agents can't overwrite each other, approve their own work or ship without you. You approve scope, money and releases.
+> Everything else keeps moving.
+
+
 **A Claude Code skill that forms a small software team out of AI agents, and a tool that keeps them honest.**
 
 You talk to one agent, the **coordinator**. It runs a **product owner**, a **tech lead**, several **developers**, **QA**,

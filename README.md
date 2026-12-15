@@ -40,6 +40,7 @@ deliberately small (an ant colony: tiny agents, one shared trail): plain files, 
 - [How work flows](#how-work-flows) · [Running several developers in parallel](#running-several-developers-in-parallel-with-qa-po-and-tech-lead)
 - [A day with the team](#a-day-with-the-team) · [Where humans stay in charge](#where-humans-stay-in-charge)
 - [Keeping cost flat](#keeping-cost-flat-as-the-project-grows) · [Customizing](#customizing) · [Scaling](#scaling-beyond-one-machine)
+- [Project layout](#project-layout) · [Licence](#licence) · [Contributing](#contributing) · [Contributors](#contributors)
 - [Command reference](#command-reference) · [Lessons](#lessons-and-anti-patterns) · [Design principles](#design-principles) · [Evidence](#evidence-what-was-measured-and-how-far-to-trust-it)
 
 ---
@@ -83,8 +84,8 @@ point and measure it on your own project.
 ### 1. Install the skill
 
 ```bash
-git clone <this repo> ~/Work/ant-agents          # or keep it where it is
-ln -s ~/Work/ant-agents ~/.claude/skills/ant-agents
+git clone https://github.com/nqkane/ant-agents.git ~/Work/ant-agents      # or keep it where it is
+ln -s ~/Work/ant-agents/skills/ant-agents ~/.claude/skills/ant-agents
 ```
 
 Restart Claude Code. The skill is now available in every project as `ant-agents`.
@@ -404,7 +405,7 @@ coordinator in `coordinator.md` when to start it. If it must not use a working c
 
 **Improving the tooling itself** travels as a patch in `tracking/patches/` that the coordinator applies only after a
 `Result: approved` review (`team patch apply`): the tests run under the landing lock; red means reverted.
-Recipes and examples: [`references/customizing.md`](references/customizing.md).
+Recipes and examples: [`references/customizing.md`](skills/ant-agents/references/customizing.md).
 
 ---
 
@@ -473,24 +474,26 @@ to repeat.
 
 ---
 
-## What is in this repository
+## Project layout
 
 ```
-SKILL.md                      the skill: when to use it, how Claude creates / operates / customizes a team
-README.md                     this file
-scripts/new-project.mjs       copies assets/planning into <project>/planning and runs its init
-assets/planning/              the template planning repo (what every new project starts from)
-  CLAUDE.md  rules/           shared rules, project rules, rule cards
-  .claude/agents|commands|skills   roles, /team-* commands, ux-spec, ux-review, theme-factory, webapp-testing
-  config/                     team.json · tiers.json · areas.json · cards.json · workers.json
-  templates/                  stubs for tracking/state/research · product skeleton (ADR-0001) · area scaffold
-  tools/                      team.mjs (the CLI) · init.mjs · lib/ · hooks/ · test/ (577 tests, no dependencies)
-LICENSE                       MIT
-references/                   agent-readable cheat sheets (customizing, roles and flow)
+ant-agents/
+  README.md  LICENSE  CONTRIBUTING.md  THIRD-PARTY-NOTICES
+  .github/                      CODEOWNERS, pull-request template
+  logo/ant-agents.svg           the logo
+  skills/ant-agents/            THE SKILL (symlink or copy this folder into ~/.claude/skills/)
+    SKILL.md                    when to use it, how Claude creates / operates / customizes a team
+    scripts/new-project.mjs     copies assets/planning into <project>/planning and runs its init
+    references/                 agent-readable cheat sheets (customizing, roles and flow)
+    assets/planning/            the template planning repo (what every new project starts from)
+      CLAUDE.md  rules/         shared rules, project rules, rule cards
+      .claude/                  agents (roles), commands (/team-*), skills (ux-spec, ux-review, theme-factory, webapp-testing)
+      config/                   team.json · tiers.json · areas.json · cards.json · workers.json
+      templates/                stubs for tracking/state/research · product skeleton (ADR-0001) · area scaffold
+      tools/                    team.mjs (the CLI) · init.mjs · lib/ (incl. stacks.mjs) · hooks/ · test/ (577 tests)
 ```
 
-Requirements: Node 20+ (tests were run on 22), git 2.28+, bash. No npm packages. The bundled `theme-factory` and
-`webapp-testing` skills come from `anthropics/skills` under Apache-2.0 (licences kept beside them); everything else is MIT (`LICENSE`).
+Requirements: Node 20+ (tests were run on 22), git 2.28+, bash. No npm packages.
 
 ### Provenance
 
@@ -498,6 +501,23 @@ Requirements: Node 20+ (tests were run on 22), git 2.28+, bash. No npm packages.
 (500+ tasks) folded back in: rule cards and the warm memory layer, tiers-as-data, areas and contracts, hand-off queues,
 the merge guard, disk hygiene, cost metrics and the dashboard. Everything specific to that project was removed; the tool
 tests use neutral fixture names (`acme`, `geokit`) and stay hermetic.
+
+## Licence
+
+[MIT](LICENSE), Copyright (c) 2026 nqkane. The bundled `theme-factory` and `webapp-testing` skills come from
+[`anthropics/skills`](https://github.com/anthropics/skills) under Apache-2.0 and keep their own licence files; see
+[`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES).
+
+## Contributing
+
+Fixes, stack presets, roles, rule cards, tests and clearer docs are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first:
+it has the ground rules, how to set up and run the 577 tests, where things live, and the pull-request checklist.
+
+## Contributors
+
+- [@nqkane](https://github.com/nqkane): author and maintainer.
+
+Every pull request needs a review from the owner ([`CODEOWNERS`](.github/CODEOWNERS)). To be listed here, open a pull request.
 
 ---
 

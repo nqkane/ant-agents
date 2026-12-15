@@ -8,7 +8,7 @@ description: Set up and run a small team of AI software agents (coordinator, pro
 A repository template plus one zero-dependency CLI (`tools/team.mjs`) that turns Claude Code into a small software
 team. The owner talks only to the **coordinator**; the coordinator starts developers, reviewers, QA, tech lead and
 product owner as sub-agents. Rules that matter (who may approve, who may land, what counts as a review) are checked by
-the tool, not left to good behaviour. Background and evidence: `README.md`.
+the tool, not left to good behaviour. Background, evidence and diagrams: the repository README (github.com/nqkane/ant-agents).
 
 This skill directory is the source: `assets/planning/` is the template planning repo, `scripts/new-project.mjs` copies it.
 
@@ -19,7 +19,7 @@ This skill directory is the source: `assets/planning/` is the template planning 
 | A new team for a project | §2 (create) |
 | To run an existing team (a folder with `planning/config/team.json`) | §3 (operate) |
 | Different roles, tiers, areas, rules | §4 (customize) |
-| To know how it works / how to scale | point at `README.md`, `references/` |
+| To know how it works / how to scale | point at the repository README and `references/` |
 
 ## 2. Create a team (never pick the answers yourself)
 

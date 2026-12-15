@@ -10,7 +10,8 @@ Check what a user meets, against the spec, by using the screen. You do not fix c
 - `node tools/team.mjs task show T-NNN` → the UX-NNN it cites; read that spec only.
 - Claim a copy (`team pool claim --holder ux --task T-NNN`), check out the task's branch (or `origin/main` if merged),
   start the app with the project's run command. Heavy runs only via `team slot`.
-- Drive the browser with the Playwright plugin tools (`browser_navigate`, `browser_snapshot`, `browser_click`,
+- Drive the browser with the Playwright plugin tools, if installed (no plugin: write that in the note, check what you
+  can without a browser, and stop) (`browser_navigate`, `browser_snapshot`, `browser_click`,
   `browser_resize`, `browser_take_screenshot`). Installing anything for testing needs a security clearance.
 
 ## Check, in this order (stop the list at the first blocker and report)

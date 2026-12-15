@@ -4,7 +4,10 @@ Built by the ant-agents skill. You (the owner) talk only to the coordinator: ope
 in this folder (`<project>/planning`; the name is in `config/team.json`). `.claude/settings.json` makes the main session the `coordinator` agent.
 
 ## Prerequisites (once per machine)
-Node 20+, git 2.28+, Git Bash on PATH (init checks these). Plugins the roles use (user scope, trusted per rules §4):
+Node 20+, git 2.28+, Git Bash on PATH (init checks these). That is all the team needs to run.
+
+**Optional plugins** (user scope, trusted per rules §4). The roles use them when present and fall back to doing the
+same steps by hand when not; only browser checks (QA, UX review) need `playwright`:
 ```
 claude plugin install frontend-design@claude-plugins-official
 claude plugin install playwright@claude-plugins-official

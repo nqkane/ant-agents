@@ -79,7 +79,8 @@ point and measure it on your own project.
 
 ## Quick start
 
-**Prerequisites (once per machine):** Node 20+, git 2.28+, `bash` on PATH (on Windows, Git Bash before WSL). Init checks all three.
+**Prerequisites (once per machine):** Node 20+, git 2.28+, `bash` on PATH (on Windows, Git Bash before WSL), and Claude Code.
+Init checks the first three. That is all: no npm packages, no database, no server, and no plugins are required.
 
 ### 1. Install the skill
 
@@ -126,12 +127,42 @@ The main session *is* the coordinator (`.claude/settings.json` sets it). Then:
 2. Answer the first **owner decisions** (`tracking/owner-decisions.md`): **OD-001 north star** (what is the product,
    who is it for, what is out of scope), **OD-002 stack**. Until the north star is filled, only bootstrap tasks run: agents
    must not invent product scope.
-3. The product owner writes epics and stories; the tech lead approves designs; developers start building.
+3. The first task, **T-001**, is a toy task that walks one docs change through every status. It proves the team works on
+   your machine before any product work starts.
+4. The product owner writes epics and stories; the tech lead approves designs; developers start building.
    Ask `/team-progress` any time. End the day with `/team-pause`.
 
-Optional plugins the roles use (`frontend-design`, `playwright`, `superpowers`, `code-simplifier`, `code-review`) are listed in
-the generated `planning/README.md`. The team rules always win over any plugin's own workflow (no worktrees, no agents
-started except by the coordinator).
+### Check that it runs (optional, two minutes)
+
+```bash
+cd ~/Work/acme/planning
+node tools/team.mjs doctor          # expect no errors (it may warn about stray files in Claude's scratch folders)
+node tools/team.mjs status          # TEAM paused · nightly unknown · Tasks: to-do 1
+node tools/team.mjs next            # START T-001 ... (the toy task)
+node --test                         # the tool's own 578 tests, about a minute
+```
+
+When T-001 has gone through hand-off, review, landing, QA and acceptance, `team status` shows `accepted 1` and
+`main` has moved by exactly one landing. A direct `git push` to `main` from a working copy is refused by the remote
+(`pre-receive: main moves only via 'node tools/team.mjs land'`).
+
+### Optional plugins
+
+Nothing below is needed to run the team. Roles use these when installed and otherwise do the same steps by hand:
+
+| Plugin | Used by | Without it |
+|---|---|---|
+| `superpowers` (test-driven-development, systematic-debugging, verification-before-completion) | developers | test first, break the code once, re-run before hand-off, by hand |
+| `code-simplifier` | developers, on their own diff | skipped |
+| `frontend-design` | developers and UX, on screens | the UX spec alone guides the look |
+| `playwright` | QA and UX review: drive a real browser | QA checks through the CLI or HTTP API and lists browser checks as "not tested" |
+| `code-review` | pull-request reviews | idle anyway until the product has a hosted remote (OD-003) |
+
+```bash
+claude plugin install superpowers@claude-plugins-official      # and likewise for the others
+```
+
+The team rules always win over any plugin's own workflow (no worktrees, no agents started except by the coordinator).
 
 ---
 

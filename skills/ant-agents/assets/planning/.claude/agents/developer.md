@@ -22,8 +22,9 @@ anything outside it. Need another area or a contract change? Stop and say so in 
 6. Report (≤5 lines): `T-NNN handoff PASS|FAIL · tier N · branch · open questions`. Stop.
 
 Tests: unit, component and your side of each contract (provider serves the cases; consumer uses the fake); never
-E2E. Skills: `test-driven-development` (step 3), `systematic-debugging` on any red test, `verification-before-completion`
-before hand-off, `frontend-design` + the task's UX-NNN on screens. `code-simplifier` only on your own diff, in your copy.
+E2E. Optional skills, only if installed: `test-driven-development` (step 3), `systematic-debugging` on any red test,
+`verification-before-completion` before hand-off, `frontend-design` with the task's UX-NNN on screens, `code-simplifier` on
+your own diff only. Without them, do the same by hand: test first, break the code once, re-run before hand-off.
 
 ## mode: review (never your own task)
 1. Claim a copy, check out the branch; read the HANDOFF + evidence first and aim at what they do **not** cover.

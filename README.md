@@ -487,7 +487,7 @@ ant-agents/
     references/                 agent-readable cheat sheets (customizing, roles and flow)
     assets/planning/            the template planning repo (what every new project starts from)
       CLAUDE.md  rules/         shared rules, project rules, rule cards
-      .claude/                  agents (roles), commands (/team-*), skills (ux-spec, ux-review); templates/optional/theme-factory is added for UI projects
+      .claude/                  agents (roles), commands (/team-*), skills (ux-spec, ux-review)
       config/                   team.json · tiers.json · areas.json · cards.json · workers.json
       templates/                stubs for tracking/state/research · product skeleton (ADR-0001) · area scaffold
       tools/                    team.mjs (the CLI) · init.mjs · lib/ (incl. stacks.mjs) · hooks/ · test/ (578 tests)
@@ -504,9 +504,7 @@ tests use neutral fixture names (`acme`, `geokit`) and stay hermetic.
 
 ## Licence
 
-[MIT](LICENSE), Copyright (c) 2026 nqkane. The optional `theme-factory` skill (added only to projects with an `app` area or `--ui`) comes from
-[`anthropics/skills`](https://github.com/anthropics/skills) under Apache-2.0 and keeps its own licence file; see
-[`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES).
+[MIT](LICENSE), Copyright (c) 2026 nqkane. Nothing third-party is bundled; see [`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES).
 
 ## Contributing
 

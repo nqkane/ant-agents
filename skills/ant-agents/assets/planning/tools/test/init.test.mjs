@@ -95,19 +95,12 @@ test('init: --profile and --stack flags (node preset): team size, allow-list, ti
   } finally { fs.rmSync(parent, { recursive: true, force: true }); }
 });
 
-test('init: theme-factory is opt-in (app area or --ui); webapp-testing is gone', () => {
-  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'init-ui-'));
+test('init: no third-party skills are bundled; the two project skills are', () => {
+  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'init-skills-'));
   try {
-    const skills = (n) => path.join(parent, n, 'planning', '.claude', 'skills');
-    const make = (n, extra) => { const pl = path.join(parent, n, 'planning'); fixturePlan(pl);
-      const r = spawnSync(process.execPath, ['tools/init.mjs', ...extra, '--yes'], { cwd: pl, encoding: 'utf8', env: { ...process.env, TEAM_INIT_NO_TESTS: '1' } });
-      assert.equal(r.status, 0, r.stdout + r.stderr); };
-    make('ui', ['--areas', 'web:app']); make('api', ['--areas', 'api:service']); make('forced', ['--areas', 'api:service', '--ui']);
-    assert.ok(fs.existsSync(path.join(skills('ui'), 'theme-factory', 'SKILL.md')), 'app area gets it');
-    assert.ok(fs.existsSync(path.join(skills('ui'), 'theme-factory', 'LICENSE.txt')), 'licence kept beside it');
-    assert.ok(!fs.existsSync(path.join(skills('api'), 'theme-factory')), 'service-only: none');
-    assert.ok(fs.existsSync(path.join(skills('forced'), 'theme-factory')), '--ui forces it');
-    for (const n of ['ui', 'api']) assert.ok(!fs.existsSync(path.join(skills(n), 'webapp-testing')));
-    assert.ok(fs.existsSync(path.join(skills('api'), 'ux-spec', 'SKILL.md')));
+    const pl = path.join(parent, 'p', 'planning'); fixturePlan(pl);
+    const r = spawnSync(process.execPath, ['tools/init.mjs', '--areas', 'web:app', '--yes'], { cwd: pl, encoding: 'utf8', env: { ...process.env, TEAM_INIT_NO_TESTS: '1' } });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.deepEqual(fs.readdirSync(path.join(pl, '.claude', 'skills')).sort(), ['ux-review', 'ux-spec']);
   } finally { fs.rmSync(parent, { recursive: true, force: true }); }
 });

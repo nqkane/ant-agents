@@ -3,7 +3,7 @@
 //   git clone <any project>/planning <parent>/<new-name>/planning
 //   cd <parent>/<new-name>/planning && node tools/init.mjs
 // Asks the owner for the project name, team size and models (flags skip questions; --yes takes every default):
-//   --ui (add the theme-factory skill even without an app area) --name X --profile lean|standard|full --stack node|python|go|rust|generic --developers N --heavy-slots N --copies N --areas web:app,api:service,ai-rank:service (or none)
+//   --name X --profile lean|standard|full --stack node|python|go|rust|generic --developers N --heavy-slots N --copies N --areas web:app,api:service,ai-rank:service (or none)
 //   --model-<role> M (roles below; developer tiers: developer-0/1/2)
 // Then: resets tracking/state/research to the stubs in templates/planning (tracking from the source project never
 // carries over), starts a fresh git history, writes config + role models, creates ../product/product.git from
@@ -145,9 +145,6 @@ for (const d of CLEAR_DIRS) {
 }
 for (const d of DROP) fs.rmSync(P(d), { recursive: true, force: true });
 copyTree(P('templates', 'planning'), ROOT, fill);
-// theme-factory (colour/font sets for the UX role) is opt-in: only for projects with a user interface
-const wantsUi = opt.ui === true || deployables.some((a) => a.kind === 'app');
-if (wantsUi) fs.cpSync(P('templates', 'optional', 'theme-factory'), P('.claude', 'skills', 'theme-factory'), { recursive: true });
 fs.writeFileSync(P('rules', 'project.md'), fill(fs.readFileSync(P('rules', 'project.md'), 'utf8')));
 fs.appendFileSync(P('tracking', 'decisions.md'), `
 ## ${DATE} Init: ${name} (owner answers at setup)

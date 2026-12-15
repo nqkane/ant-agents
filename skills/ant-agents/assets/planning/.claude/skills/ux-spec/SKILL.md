@@ -34,7 +34,7 @@ One file per screen or flow: `tracking/approvals/UX-NNN.md`, ≤80 lines. Develo
 ```
 
 ## Rules
-- Visual direction comes from the `frontend-design` skill; colour/font sets from `theme-factory` when present. Pick once per
+- Visual direction comes from the `frontend-design` skill; colour/font sets: choose a small palette and type pair by hand. Pick once per
   project (record it in a UX-NNN "Theme" spec), then reuse; never restyle per screen.
 - Brand purchases, licensed fonts or assets → owner decision through the coordinator.
 - No product code. If a spec needs a new contract or data field, say so under a `Needs` line for the tech lead.

@@ -1,11 +1,5 @@
 Third-party components
 
-These are not covered by ant-agents' MIT License; their own terms apply.
-
-- theme-factory skill, in skills/ant-agents/assets/planning/templates/optional/theme-factory
-  (lightly edited: the showcase PDF was removed). From https://github.com/anthropics/skills.
-  Apache License 2.0; its LICENSE.txt stays beside it. It is copied into a generated project
-  only when that project has an app area or is created with --ui.
-
-Nothing else is bundled: the tooling uses only Node.js built-in modules and has no
-npm dependencies.
+None. Everything in this repository is covered by the MIT License (see LICENSE). The tooling uses only
+Node.js built-in modules and has no npm dependencies. If you add anything third-party, list it here with
+its licence and keep the licence file beside it.
